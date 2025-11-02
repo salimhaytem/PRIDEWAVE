@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIDEWAVE - Celebrate Love & Diversity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #0D0D0D;
+            color: #FFFFFF;
+        }
+
+        /* Animation du dégradé arc-en-ciel */
+        @keyframes rainbow-wave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animation de rotation du fond */
+        @keyframes rainbow-rotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* Animation de pulsation lumineuse */
+        @keyframes pulse-glow {
+            0%, 100% { 
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5),
+                             0 0 20px rgba(255, 255, 255, 0.3),
+                             0 0 30px rgba(255, 255, 255, 0.2);
+            }
+            50% { 
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                             0 0 40px rgba(255, 255, 255, 0.6),
+                             0 0 60px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        /* Animation de flottaison */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Animation glitch */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Animation de respiration */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Animation néon pulsant */
+        @keyframes neon-pulse {
+            0%, 100% { 
+                box-shadow: 0 0 5px currentColor,
+                            0 0 10px currentColor,
+                            0 0 20px currentColor;
+            }
+            50% { 
+                box-shadow: 0 0 10px currentColor,
+                            0 0 20px currentColor,
+                            0 0 40px currentColor,
+                            0 0 60px currentColor;
+            }
+        }
+
+        /* Animation de changement de couleur */
+        @keyframes color-change {
+            0% { color: #FF3B30; }
+            16% { color: #FF9500; }
+            33% { color: #FFCC00; }
+            50% { color: #34C759; }
+            66% { color: #007AFF; }
+            83% { color: #AF52DE; }
+            100% { color: #FF3B30; }
+        }
+
+        /* Animation de vague */
+        @keyframes wave {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-2deg); }
+            75% { transform: translateY(5px) rotate(2deg); }
+        }
+
+        /* Header avec dégradé animé */
+        .header-gradient {
+            background: linear-gradient(90deg, 
+                #FF3B30 0%, 
+                #FF9500 16.66%, 
+                #FFCC00 33.33%, 
+                #34C759 50%, 
+                #007AFF 66.66%, 
+                #AF52DE 83.33%, 
+                #FF3B30 100%
+            );
+            background-size: 200% 100%;
+            animation: rainbow-wave 4s ease infinite;
+        }
+
+        /* Logo avec effet de vague */
+        .logo-wave {
+            font-family: 'Orbitron', sans-serif;
+            animation: wave 3s ease-in-out infinite, pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Hero section avec rotation rainbow */
+        .hero-gradient {
+            background: linear-gradient(45deg, 
+                #FF3B30, 
+                #FF9500, 
+                #FFCC00, 
+                #34C759, 
+                #007AFF, 
+                #AF52DE
+            );
+            animation: rainbow-rotate 10s linear infinite;
+        }
+
+        /* Effet de typing */
+        .typing-effect {
+            overflow: hidden;
+            border-right: 3px solid #FFFFFF;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #FFFFFF; }
+        }
+
+        /* Bouton CTA avec lueur */
+        .cta-button {
+            animation: neon-pulse 2s ease-in-out infinite;
+            background: linear-gradient(90deg, #FF3B30, #FF9500, #FFCC00, #34C759, #007AFF, #AF52DE);
+            background-size: 200% 100%;
+        }
+
+        .cta-button:hover {
+            animation: rainbow-wave 1s ease infinite, neon-pulse 2s ease-in-out infinite;
+        }
+
+        /* Particules flottantes */
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: float-random 10s ease-in-out infinite;
+        }
+
+        @keyframes float-random {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(20px, -30px) scale(1.2); }
+            50% { transform: translate(-20px, -60px) scale(0.8); }
+            75% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        /* Texte avec respiration */
+        .breathe-text:hover {
+            animation: breathe 2s ease-in-out infinite;
+        }
+
+        /* Texte néon */
+        .neon-text {
+            text-shadow: 0 0 10px currentColor,
+                         0 0 20px currentColor,
+                         0 0 30px currentColor;
+        }
+
+        /* Effet glitch sur manifeste */
+        .glitch-active {
+            animation: glitch 0.3s ease-in-out;
+        }
+
+        /* Gallery carrés animés */
+        .gallery-box {
+            animation: gallery-pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gallery-pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: hue-rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); filter: hue-rotate(180deg); }
+        }
+
+        /* Footer vagues */
+        .wave-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            top: 0;
+            background: linear-gradient(90deg, 
+                #FF3B30, 
+                #FF9500, 
+                #FFCC00, 
+                #34C759, 
+                #007AFF, 
+                #AF52DE
+            );
+            background-size: 200% 100%;
+            animation: rainbow-wave 3s ease infinite;
+        }
+
+        /* Mouse trail */
+        .trail {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Menu underline effect */
+        .menu-item {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #FF3B30, #FF9500, #FFCC00, #34C759, #007AFF, #AF52DE);
+            transition: width 0.3s ease;
+        }
+
+        .menu-item:hover::after {
+            width: 100%;
+        }
+
+        /* Mode Party */
+        .party-mode .hero-gradient {
+            animation: rainbow-rotate 3s linear infinite !important;
+        }
+
+        .party-mode .hero-title {
+            background: linear-gradient(90deg, 
+                #FF3B30, 
+                #FF9500, 
+                #FFCC00, 
+                #34C759, 
+                #007AFF, 
+                #AF52DE
+            );
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow-wave 2s ease infinite !important;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Heart animation */
+        .flying-heart {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            animation: fly-up 2s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes fly-up {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .typing-effect {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particules flottantes (générées en JS) -->
+    <div id="particles-container"></div>
+
+    <!-- Header -->
+    <header class="header-gradient fixed w-full top-0 z-50 py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="logo-wave text-3xl md:text-4xl font-black text-white">PRIDEWAVE</h1>
+            <nav class="hidden md:flex space-x-8 text-white font-semibold">
+                <a href="#home" class="menu-item">Home</a>
+                <a href="#about" class="menu-item">About</a>
+                <a href="#manifesto" class="menu-item">Manifesto</a>
+                <a href="#gallery" class="menu-item">Gallery</a>
+                <a href="#contact" class="menu-item">Contact</a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl">☰</button>
+        </div>
+        <!-- Mobile menu -->
+        <nav id="mobile-menu" class="hidden md:hidden mt-4 space-y-3 text-center text-white font-semibold">
+            <a href="#home" class="block menu-item">Home</a>
+            <a href="#about" class="block menu-item">About</a>
+            <a href="#manifesto" class="block menu-item">Manifesto</a>
+            <a href="#gallery" class="block menu-item">Gallery</a>
+            <a href="#contact" class="block menu-item">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex flex-col justify-center items-center text-center px-6 pt-24">
+        <h2 class="hero-title text-5xl md:text-7xl font-black mb-6 text-white">
+            LOVE IS LOVE 🌈
+        </h2>
+        <p class="text-2xl md:text-3xl text-white mb-8 font-light">
+            Be Bold. Be Bright. Be You.
+        </p>
+        <button class="cta-button text-white font-bold text-xl px-10 py-4 rounded-full hover:scale-110 transition-transform duration-300">
+            Join the Vibe ✨
+        </button>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="min-h-screen flex flex-col justify-center items-center px-6 py-20" style="background: linear-gradient(180deg, #AF52DE, #007AFF);">
+        <h2 class="text-5xl md:text-6xl font-black mb-10 text-white" style="animation: color-change 6s linear infinite;">Our Mission</h2>
+        <p class="breathe-text text-xl md:text-2xl text-center max-w-3xl text-white leading-relaxed mb-6" style="animation: color-change 8s linear infinite;">
+            Nous croyons en un monde où chacun peut s'exprimer sans peur.
+        </p>
+        <p class="breathe-text text-xl md:text-2xl text-center max-w-3xl text-white leading-relaxed" style="animation: color-change 8s linear infinite 2s;">
+            Ce site est une célébration de la diversité, du respect et de la créativité.
+        </p>
+    </section>
+
+    <!-- Manifesto Section -->
+    <section id="manifesto" class="min-h-screen flex flex-col justify-center items-center px-6 py-20 bg-black">
+        <h2 class="text-5xl md:text-6xl font-black mb-16 text-white neon-text">MANIFESTO</h2>
+        <ul class="space-y-8 text-3xl md:text-5xl font-bold">
+            <li id="value-1" class="manifesto-item opacity-30 transition-all duration-500" style="color: #00FFFF;">🌈 Freedom</li>
+            <li id="value-2" class="manifesto-item opacity-30 transition-all duration-500" style="color: #FF00FF;">💫 Creativity</li>
+            <li id="value-3" class="manifesto-item opacity-30 transition-all duration-500" style="color: #FFFF00;">❤️ Love</li>
+            <li id="value-4" class="manifesto-item opacity-30 transition-all duration-500" style="color: #00FF00;">✨ Equality</li>
+            <li id="value-5" class="manifesto-item opacity-30 transition-all duration-500" style="color: #FF6600;">💥 Expression</li>
+        </ul>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="min-h-screen flex flex-col justify-center items-center px-6 py-20" style="background: linear-gradient(135deg, #0D0D0D, #1a1a2e);">
+        <h2 class="text-5xl md:text-6xl font-black mb-16 text-white">Visual Gallery</h2>
+        <div class="grid grid-cols-3 gap-6 md:gap-10">
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #FF3B30, #FF9500);"></div>
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #FF9500, #FFCC00); animation-delay: 0.5s;"></div>
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #FFCC00, #34C759); animation-delay: 1s;"></div>
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #34C759, #007AFF); animation-delay: 1.5s;"></div>
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #007AFF, #AF52DE); animation-delay: 2s;"></div>
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #AF52DE, #FF3B30); animation-delay: 2.5s;"></div>
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #FF3B30, #007AFF); animation-delay: 3s;"></div>
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #34C759, #AF52DE); animation-delay: 3.5s;"></div>
+            <div class="gallery-box w-24 h-24 md:w-32 md:h-32 rounded-lg" style="background: linear-gradient(135deg, #FFCC00, #007AFF); animation-delay: 4s;"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="min-h-screen flex flex-col justify-center items-center px-6 py-20" style="background: linear-gradient(180deg, #1a1a2e, #16213e, #0f3460);">
+        <h2 class="text-5xl md:text-6xl font-black mb-4 text-white">Stay in the Vibe ✉️</h2>
+        <p class="text-xl text-white mb-10">Connect with us and spread the love!</p>
+        <form id="contact-form" class="w-full max-w-lg space-y-6">
+            <input type="text" placeholder="Your Name" class="w-full px-6 py-4 rounded-lg bg-white/10 border-2 border-white/30 text-white placeholder-white/60 focus:outline-none focus:border-white/80 transition-all">
+            <input type="email" placeholder="Your Email" class="w-full px-6 py-4 rounded-lg bg-white/10 border-2 border-white/30 text-white placeholder-white/60 focus:outline-none focus:border-white/80 transition-all">
+            <textarea placeholder="Your Message" rows="5" class="w-full px-6 py-4 rounded-lg bg-white/10 border-2 border-white/30 text-white placeholder-white/60 focus:outline-none focus:border-white/80 transition-all resize-none"></textarea>
+            <button type="submit" class="w-full bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-bold text-xl px-10 py-4 rounded-full hover:scale-105 transition-transform duration-300" style="animation: neon-pulse 2s ease-in-out infinite;">
+                Send the Love 💌
+            </button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-black py-10 text-center text-white">
+        <div class="wave-line"></div>
+        <p class="text-lg">Made with 💖 and Pride. © 2025 PRIDEWAVE</p>
+        <p class="text-sm mt-2 opacity-70">Celebrating Love & Diversity Every Day</p>
+    </footer>
+
+    <script>
+        // ===== PARTICULES FLOTTANTES =====
+        const particlesContainer = document.getElementById('particles-container');
+        const colors = ['#FF3B30', '#FF9500', '#FFCC00', '#34C759', '#007AFF', '#AF52DE'];
+        
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = `${Math.random() * 30 + 10}px`;
+            particle.style.height = particle.style.width;
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.top = `${Math.random() * 100}vh`;
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = `${Math.random() * 10 + 8}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            particlesContainer.appendChild(particle);
+        }
+
+        // ===== MOUSE TRAIL =====
+        const trailColors = ['#FF3B30', '#FF9500', '#FFCC00', '#34C759', '#007AFF', '#AF52DE'];
+        let colorIndex = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            trail.style.left = `${e.clientX}px`;
+            trail.style.top = `${e.clientY}px`;
+            trail.style.backgroundColor = trailColors[colorIndex % trailColors.length];
+            document.body.appendChild(trail);
+            
+            colorIndex++;
+            
+            setTimeout(() => {
+                trail.style.transition = 'all 0.5s ease';
+                trail.style.opacity = '0';
+                trail.style.transform = 'scale(0)';
+                setTimeout(() => trail.remove(), 500);
+            }, 50);
+        });
+
+        // ===== MANIFESTO ANIMATION SÉQUENTIELLE =====
+        const manifestoItems = [
+            document.getElementById('value-1'),
+            document.getElementById('value-2'),
+            document.getElementById('value-3'),
+            document.getElementById('value-4'),
+            document.getElementById('value-5')
+        ];
+
+        let currentIndex = 0;
+
+        function animateManifesto() {
+            // Reset all items
+            manifestoItems.forEach(item => {
+                item.classList.remove('neon-text', 'glitch-active');
+                item.style.opacity = '0.3';
+            });
+
+            // Animate current item
+            const currentItem = manifestoItems[currentIndex];
+            currentItem.style.opacity = '1';
+            currentItem.classList.add('neon-text');
+            currentItem.classList.add('glitch-active');
+
+            setTimeout(() => {
+                currentItem.classList.remove('glitch-active');
+            }, 300);
+
+            currentIndex = (currentIndex + 1) % manifestoItems.length;
+        }
+
+        // Start manifesto animation
+        setInterval(animateManifesto, 2000);
+        animateManifesto(); // Initial call
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ===== CONTACT FORM - FLYING HEARTS =====
+        const contactForm = document.getElementById('contact-form');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Create multiple flying hearts
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'flying-heart';
+                    heart.textContent = ['💖', '💕', '💗', '💓', '💝'][Math.floor(Math.random() * 5)];
+                    heart.style.left = `${e.target.getBoundingClientRect().left + Math.random() * e.target.offsetWidth}px`;
+                    heart.style.top = `${e.target.getBoundingClientRect().top}px`;
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 200);
+            }
+
+            // Reset form
+            contactForm.reset();
+
+            // Show success message
+            alert('💖 Message sent with love! Thank you for connecting! 🌈');
+        });
+
+        // ===== MODE PARTY (après 5 secondes) =====
+        setTimeout(() => {
+            document.body.classList.add('party-mode');
+            
+            // Optional: Add a fun notification
+            const partyNotice = document.createElement('div');
+            partyNotice.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(0,0,0,0.9);
+                color: white;
+                padding: 30px 50px;
+                border-radius: 20px;
+                font-size: 2rem;
+                font-weight: bold;
+                z-index: 10000;
+                text-align: center;
+                animation: pulse-glow 1s ease-in-out infinite;
+            `;
+            partyNotice.innerHTML = '🎉 PARTY MODE ACTIVATED! 🌈';
+            document.body.appendChild(partyNotice);
+
+            setTimeout(() => {
+                partyNotice.style.transition = 'opacity 1s ease';
+                partyNotice.style.opacity = '0';
+                setTimeout(() => partyNotice.remove(), 1000);
+            }, 3000);
+        }, 5000);
+
+        // ===== SMOOTH SCROLL FOR CTA BUTTON =====
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ===== TYPING EFFECT FOR HERO TITLE =====
+        const heroTitle = document.querySelector('.hero-title');
+        const text = heroTitle.textContent;
+        heroTitle.textContent = '';
+        heroTitle.style.borderRight = '3px solid white';
+        
+        let charIndex = 0;
+        function typeWriter() {
+            if (charIndex < text.length) {
+                heroTitle.textContent += text.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            } else {
+                heroTitle.style.borderRight = 'none';
+            }
+        }
+        
+        // Start typing when page loads
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 500);
+        });
+    </script>
+</body>
+</html>
